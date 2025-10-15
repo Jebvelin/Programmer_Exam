@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>table</title>
+  </head>
+  <body>
+    <form action="">
+      <table id="percentTable">
+        <tr>
+          <td style="border: 2px solid black">100</td>
+          <td style="border: 2px solid black">7</td>
+          <td style="border: 2px solid black">4</td>
+          <td style="border: 2px solid black">107</td>
+        </tr>
+        <tr>
+          <td style="border: 2px solid black">
+            <input type="number" id="n1" />
+          </td>
+          <td style="border: 2px solid black">
+            <input type="number" id="n2" />
+          </td>
+          <td style="border: 2px solid black">
+            <input type="number" id="n3" />
+          </td>
+          <td style="border: 2px solid black">
+            <input type="number" id="n4" />
+          </td>
+        </tr>
+      </table>
+      <p>
+        <button type="button" onclick="calculate()">GO</button>
+        <button type="reset" value="reset">clear</button>
+      </p>
+    </form>
+
+    <script>
+function calculate() {
+  let table = document.getElementById("percentTable");
+  let percents = table.rows[0].cells;
+  let inputs = table.rows[1].cells;
+  let index = -1;
+  let value = 0;
+
+   
+  let percent = parseFloat(percents[index].innerText);
+
+  let base = value / (percent / 100);s
+  for (let j = 0; j < inputs.length; j++) {
+    let p = parseFloat(percents[j].innerText);
+    let input = inputs[j].querySelector("input");
+    input.value = (base * (p / 100)).toFixed(2);
+  }
+}
+
+
+</script>
+  </body>
+</html>

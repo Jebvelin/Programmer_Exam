@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>triangle</title>
+</head>
+<body>
+    
+       <label>กรอกตัวเลข: </label>
+  <input type="number" id="n"> 
+  <button type="button" onclick="triangle()">Go</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    function triangle() {
+      const n = parseInt(document.getElementById("n").value);
+      let output = "";
+
+    
+      if (n % 2 === 0) {
+        for (let i = 1; i <= n; i++) {
+          output += "* ".repeat(i) + "\n";
+        }
+      } 
+      
+      else {
+        for (let i = n; i >= 1; i--) {
+          output += "* ".repeat(i) + "\n";
+        }
+      }
+
+      
+      document.getElementById("result").textContent = output;
+    }
+    </script>
+</body>
+</html>

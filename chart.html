@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>chart</title>
+</head>
+<body>
+    <h2>bar chart</h2>
+    <canvas id="barChart" width="150" height="50"></canvas><br>
+
+
+    <h2>pie chart</h2>
+    <canvas id="pieChart"></canvas>
+    
+    <script>
+         fetch("data.json")
+        .then((res) => res.json())
+        .then((data) => {
+          const cities = data.map((item) => item.City);
+          const populations = data.map((item) => Number(item.Population));
+          const countries = data.map((item) => item.Country);
+
+
+          const barC = document.getElementById("barChart");
+          new Chart(barC, {
+            type: "bar",
+            data: {
+              labels: cities,
+              datasets: [
+                {
+                  label: "Population",
+                  data: populations,
+                  backgroundColor:  [
+                    "rgba(255, 99, 132, 0.6)",
+                    "rgba(54, 162, 235, 0.6)",
+                    "rgba(255, 206, 86, 0.6)",
+                    "rgba(75, 192, 192, 0.6)",
+                    "rgba(153, 102, 255, 0.6)",
+                  ],
+                },
+              ],
+            },
+            options: {
+              scales: {
+                y: {
+                  beginAtZero: true,
+                },
+              },
+            },
+          });
+
+          const totals = {};
+            for (const { Country, Population } of data) {
+            totals[Country] = (totals[Country] || 0) + Number(Population);
+    }
+          
+          const countriesLabels = Object.keys(totals);
+          const Values = Object.values(totals);
+
+          const pieC = document.getElementById("pieChart");
+          new Chart(pieC, {
+            type: "pie",
+            data: {
+              labels: countriesLabels,
+              datasets: [
+                {
+                  label: "Population by Country",
+                  data: Values,
+                  backgroundColor: [
+                    "rgba(255, 99, 132, 0.6)",
+                    "rgba(54, 162, 235, 0.6)",
+                    "rgba(255, 206, 86, 0.6)",
+                    "rgba(75, 192, 192, 0.6)",
+                    "rgba(153, 102, 255, 0.6)",
+                  ],
+                },
+              ],
+            },
+          });
+        })
+
+    </script>
+</body>
+</html>
